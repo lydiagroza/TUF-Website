@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Audiowide';
+  src: url('/___TUF%20Logo%20with%20Est.2019/font/Audiowide-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #00111f;
+  --foreground: #f0f4f8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-audiowide: 'Audiowide', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ── Hero on-load animations ── */
+@keyframes heroScale {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-11px); }
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+@keyframes spinSlowReverse {
+  to { transform: rotate(-360deg); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.06; }
+  50%       { opacity: 0.16; }
+}
+
+.hero-logo     { animation: heroScale  0.85s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.hero-float    { animation: float      6s    ease-in-out infinite; }
+.hero-glow     { animation: pulseGlow  4s    ease-in-out infinite; }
+.hero-title-1  { animation: heroFadeUp 0.7s  ease 0.4s both; }
+.hero-title-2  { animation: heroFadeUp 0.7s  ease 0.6s both; }
+.hero-sub      { animation: heroFadeUp 0.7s  ease 0.8s both; }
+.hero-cta      { animation: heroFadeUp 0.7s  ease 1.0s both; }
+.spin-slow     { animation: spinSlow        25s linear infinite; }
+.spin-reverse  { animation: spinSlowReverse 32s linear infinite; }
+
+/* ── Scroll-reveal ── */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-animate="fade"]        { transform: none; }
+[data-animate="slide-right"] { transform: translateX(-30px); }
+[data-animate="slide-left"]  { transform: translateX(30px); }
+[data-animate="scale"]       { transform: scale(0.93); }
+
+[data-animate].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate]             { opacity: 1; transform: none; transition: none; }
+  .hero-logo, .hero-title-1, .hero-title-2,
+  .hero-sub, .hero-cta       { animation: none; opacity: 1; transform: none; }
+  .hero-float, .hero-glow,
+  .spin-slow, .spin-reverse  { animation: none; }
+}
